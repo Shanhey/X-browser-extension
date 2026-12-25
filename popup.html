@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>河神之眼X助手</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-head">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="icons/icon32.png" alt="">
+        </span>
+        <div>
+          <h1>河神之眼X助手</h1>
+          <p>本地优先 · v<span id="version">0.8.0</span></p>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="本地数据统计">
+        <div>
+          <strong id="profile-count">0</strong>
+          <span>个账号记录</span>
+        </div>
+        <div>
+          <strong id="tag-count">0</strong>
+          <span>个标签</span>
+        </div>
+        <div>
+          <strong id="note-count">0</strong>
+          <span>条备注</span>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="open-panel" class="btn btn-primary" type="button" disabled>打开助手</button>
+        <button id="open-options" class="btn btn-secondary" type="button">打开设置</button>
+        <button id="open-x" class="btn btn-secondary" type="button">打开 X</button>
+      </div>
+
+      <p id="popup-status" class="popup-status" role="status" hidden></p>
+      <p class="footnote">在 X 推文头部、个人主页用户名旁或用户卡片点击 + 标签 添加；数据仅存本机。</p>
+    </main>
+    <script src="popup.js" defer></script>
+  </body>
+</html>

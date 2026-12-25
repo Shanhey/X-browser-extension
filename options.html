@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>河神之眼X助手 · 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="icons/icon48.png" alt="">
+          </span>
+          <div>
+            <h1>河神之眼X助手</h1>
+            <p>用户名内联标签 · 本地备注 · 本地面板</p>
+          </div>
+        </div>
+        <span class="local-pill"><span class="pill-dot"></span>本地优先</span>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="设置导航">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-settings" data-tab="settings">设置</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-notes" data-tab="notes">备注库</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-data" data-tab="data">数据</button>
+      </nav>
+
+      <main>
+        <section class="panel" id="panel-settings" role="tabpanel" data-panel="settings">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>主面板</h2>
+                <p>标签直接显示在推文头部、个人主页用户名旁和其他用户卡片中，不需要打开面板；面板用于管理标签、我的评分、可信度、多条备注和常用标签。</p>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">窗口宽度</span>
+                <input id="panel-width" class="input" type="number" min="240" max="440" step="10" inputmode="numeric">
+                <span class="field-help">助手和备注库共用；240–440 px。也可以直接拖动窗口左边缘。</span>
+              </label>
+              <label class="field">
+                <span class="field-label">窗口高度</span>
+                <input id="panel-height" class="input" type="number" min="260" max="1200" step="10" inputmode="numeric" placeholder="首次打开时锁定">
+                <span class="field-help">助手和备注库共用；260–1200 px。留空或 0 表示下次打开时按当前内容高度锁定，之后固定。也可以拖动窗口底部。</span>
+              </label>
+              <label class="field checkbox-field field-span">
+                <input id="auto-open" type="checkbox">
+                <span>
+                  <span class="field-label">进入 X 个人主页时自动展开面板</span>
+                  <span class="field-help">关闭后只显示右上角的“河神之眼X助手”迷你标题条，点击“展开”可打开。</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="row">
+              <button id="save-settings" class="btn btn-primary" type="button">保存设置</button>
+              <span id="save-status" class="status-text" role="status"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>常用标签</h2>
+                <p>所有账号共用。首次使用/升级时会自动加入 9 个常用标签，之后可自由删除；会在标签编辑器中显示为快捷标签，点击即可添加到当前账号；最多 29 个。<span class="muted-text">修改会立即保存。</span></p>
+              </div>
+              <span id="common-tags-count" class="muted-text"></span>
+            </div>
+            <div id="common-tags-list" class="common-tags-list"></div>
+            <div class="common-tag-row">
+              <input id="common-tag-input" class="input" type="text" maxlength="24" autocomplete="off" placeholder="输入常用标签，如：研究者">
+              <button id="add-common-tag" class="btn btn-secondary" type="button">添加</button>
+            </div>
+            <p id="common-tags-status" class="status-text" role="status"></p>
+          </div>
+
+          <div class="card">
+            <h2>标签怎么用</h2>
+            <ul class="plain-list">
+              <li>推文头部会在时间戳后出现标签条；个人主页会在显示名后和 <strong>@handle</strong> 后都出现标签条；其他用户卡片仍显示在显示名后。</li>
+              <li>推文头部和个人主页显示全部标签；其他用户卡片最多显示 3 个标签与数量，完整列表在编辑器中。</li>
+              <li>点击 <strong>+ 标签</strong> 或已有标签，弹出一个小输入框；回车或逗号添加，添加成功后编辑器会自动关闭，点击标签上的 × 移除。</li>
+              <li>标签编辑器底部有“常用标签”区，点击可直接添加；点击“编辑”可以维护全局常用标签。</li>
+              <li>同一账号的标签在个人主页、时间线、搜索、通知、关注列表等页面共用。</li>
+              <li>标签会保存在本机，刷新页面或切换账号后仍然存在。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-notes" role="tabpanel" data-panel="notes" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>备注库</h2>
+                <p>包含用户名旁的标签，以及右侧面板里的多条备注、我的评分和可信度。数据仅保存在扩展本机存储中。</p>
+              </div>
+              <div class="card-head-actions">
+                <span id="notes-count" class="muted-text"></span>
+                <button id="refresh-notes" class="btn btn-ghost btn-small" type="button">刷新</button>
+              </div>
+            </div>
+            <div class="search-row">
+              <input id="notes-search" class="input" type="search" placeholder="搜索用户名、显示名、备注或标签…" autocomplete="off">
+            </div>
+            <div id="notes-list" class="notes-list"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-data" role="tabpanel" data-panel="data" hidden>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>本地数据</h2>
+                <p>导出包含标签、多条备注、我的评分和可信度；导入时保留更新时间较新的记录。</p>
+              </div>
+              <span id="data-size" class="muted-text"></span>
+            </div>
+            <div class="row wrap">
+              <button id="export-data" class="btn btn-secondary" type="button">导出 JSON</button>
+              <label class="btn btn-secondary file-btn">
+                导入 JSON
+                <input id="import-file" type="file" accept="application/json,.json">
+              </label>
+              <button id="clear-data" class="btn btn-danger" type="button">清除所有账号记录</button>
+            </div>
+            <p id="data-status" class="status-text" role="status"></p>
+          </div>
+
+          <div class="card">
+            <h2>隐私与范围</h2>
+            <ul class="plain-list">
+              <li>不调用 X API；平时只读取当前页面可见的用户名、显示名和个人主页信息。只有手动点击“同步资料”时，后台才会读取 X 自己的公开嵌入资料并申请 syndication.twitter.com 主机权限。</li>
+              <li>扩展权限为 storage 和 activeTab；activeTab 仅在你点击工具栏图标时读取当前标签页地址，用于打开助手，不常驻读取。</li>
+              <li>不读取私信、书签、Cookie 或其他隐藏数据。</li>
+              <li>没有云端分析、云端同步、广告或遥测。</li>
+              <li>数据存放在当前浏览器配置文件的扩展本地存储中；卸载扩展或清除浏览器数据会丢失，请先导出。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>关于</h2>
+            <p class="about-text">这是一个本地优先的独立实现，参考了 <a href="https://github.com/AlphaHunt3/tweet-hunt-extension" target="_blank" rel="noopener noreferrer">AlphaHunt3/tweet-hunt-extension</a> 的信息架构。它不包含原项目的私有接口、云端服务或品牌资源。</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>河神之眼X助手</span>
+        <span>v<span id="version">0.8.0</span></span>
+        <span>数据仅存本机</span>
+      </footer>
+    </div>
+    <script src="options.js" defer></script>
+  </body>
+</html>

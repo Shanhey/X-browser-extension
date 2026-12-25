@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAroZpUN2vsFEkRJNUD1sx7wMkVeYBzXOc5LjiapfACa4fPnjyxbOlZRjaWt1r7SKlUO0fB7ADeMvxa2ywKJmUI5pZ1AlFJzQHKo182m5zceVG9NQDGzFvfA98gsYNjYikGOgxcnno3J2iZzERcU9bUn71O8a7WMHwQqbUJQGgRJRQiAKvwDaSW6WahMYvvvSRH7jsfUkVWuhbgCSld7sIo1WPUd9Q52Cc8VproknVPoOGnfwkvoO/0IaLjrMI5M4R5tSakpo3gY5+Yf0/3lYEszT65KKfw33dG4n6aJ4v8S8nxvUsiroriwwLAgDjMqxGa2IgXgCSJQbv+g12NVLrIQIDAQAB",
+  "name": "河神之眼X助手",
+  "short_name": "河神之眼X助手",
+  "version": "0.8.0",
+  "description": "在 X 推文头部和个人主页显示并编辑本地标签，保存本地备注与评分；首页自动打开备注库，标签可拖拽排序，并支持手动同步显示名和头像。",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://syndication.twitter.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "河神之眼X助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
